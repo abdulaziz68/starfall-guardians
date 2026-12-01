@@ -1,0 +1,5 @@
+# Enhanced V7 — Visual and accessibility pass
+
+Cumulative from V6. Replaces the overlapping canvas title settings with native keyboard-focusable DOM controls and a two-column guardian showcase. Difficulty, visual quality, audio, camera shake, flash intensity and particle intensity persist through the existing adapter. Honors reduced-motion preference. Uses a fixed logical 960×540 layout and original portraits. Parallax is screen-sized with independent depth and scroll factors; medium omits the near layer, low disables parallax. Adds lightweight scene-specific procedural atmosphere, not external artwork. Special cooldown HUD accounts for equipped upgrades and exposes actual remaining time. Updates health progressbar accessibility attributes.
+
+Verification: 22 static wiring/layout anchor checks and both inline scripts syntax-parse. Visual inspection in a real browser, responsive layout, keyboard navigation, flash effects and hardware performance remain pending. This is a presentation/UI pass, not a complete new art pack.
