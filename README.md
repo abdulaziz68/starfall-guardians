@@ -14,6 +14,8 @@ Progress and settings use browser local storage when available. If storage is bl
 - Ultimate: L / Q
 - Switch hero: Tab / 1-3
 - Pause: Esc — Mute: M
+- Standard gamepad (gameplay): left stick / D-pad, A jump, X attack, B special, Y ultimate, RB cycle hero. Menus still use keyboard or pointer.
+- Touch: joystick, action buttons and SWAP to cycle heroes; landscape recommended.
 
 ## Heroes
 
