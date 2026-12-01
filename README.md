@@ -3,7 +3,7 @@
 An original action platformer built with Phaser 3.90 + TypeScript + Vite.
 
 Play it: open `starfall-guardians-round2.html` in any modern browser. No server needed.
-Progress saves in the browser session only (the single-file build keeps saves in memory).
+Progress and settings use browser local storage when available. If storage is blocked, progress falls back to memory for the current page session. For reliable persistence, serve the HTML from a stable HTTP(S) origin; file:// storage behavior varies by browser.
 
 ## Controls
 
