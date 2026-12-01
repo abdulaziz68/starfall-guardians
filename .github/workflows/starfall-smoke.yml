@@ -1,0 +1,29 @@
+name: Starfall smoke verification
+on:
+  push:
+    branches: [fix/round2-maintenance-v1]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: starfall-smoke-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Extracted logic regression
+        run: node tests/regression.cjs
+      - name: Install pinned test dependency
+        run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Chromium smoke
+        run: npm run test:browser
