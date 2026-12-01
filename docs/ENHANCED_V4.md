@@ -1,0 +1,7 @@
+# Enhanced V4 — Combat and movement
+
+Cumulative from V3. Adds a directional dodge with hero-specific speed/duration/cooldown and a short invulnerability window; one dash before landing. C/V, LB and DASH on touch. Preserves dash cooldown and airborne jump state across swaps; prevents swaps during dash and ultimate. Adds Relay: alternating successful hits by different guardians against a non-boss target within 2.4 seconds yields 20% bonus damage (max 12), +50 score, 0.9s per-target cooldown; does not stack with existing Pulse Finisher / Sky Juggle. No boss Relay bonus, to preserve adaptive phase mechanics. Dodge does not inflate combat variety score.
+
+Existing combo openings are consumed only when damage succeeds; blocked melee no longer receives knockback and bosses are not forcibly launched by generic melee; projectile overlaps retire pooled projectiles instead of destroying them. Corrects death threshold to world bounds, restores gravity/air state on respawn, avoids division by zero when magnetizing coins, guards delayed Arc ultimate shots, and replaces per-frame Bulwark tint timers with explicit state. Mobile action layout is a two-row grid with distinct hit areas. HUD indicates dodge availability. All balance values are initial tuning, not playtested.
+
+Verification: 18 extracted combat rule assertions passed; all exact replacements verified; both inline scripts syntax-parse. No interactive browser or real-device tests, no FPS measurements, no new art/levels.

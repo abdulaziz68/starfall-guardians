@@ -14,6 +14,7 @@ Progress and settings use browser local storage when available. If storage is bl
 - Ultimate: L / Q
 - Switch hero: Tab / 1-3
 - Pause: Esc — Mute: M
+- Dash: C / V or gamepad LB; one dash per airborne sequence, cooldown varies by hero. Touch DASH button.
 - Standard gamepad (gameplay): left stick / D-pad, A jump, X attack, B special, Y ultimate, RB cycle hero. Menus still use keyboard or pointer.
 - Touch: joystick, action buttons and SWAP to cycle heroes; landscape recommended.
 
@@ -38,4 +39,4 @@ Phase 26 in progress at build time. All art, music, and story are original Starf
 
 ## Maintenance / Enhanced branch
 
-V1: persistence, audio and camera fixes. V2: multi-source controls and standard gamepad support. V3: save validation and legacy migration. See `docs/ENHANCED_V2.md` and `docs/ENHANCED_V3.md` for scope and verification limitations. Interactive browser regression remains pending.
+V1: persistence, audio and camera fixes. V2: multi-source controls and standard gamepad support. V3: save validation and legacy migration. See `docs/ENHANCED_V2.md` and `docs/ENHANCED_V3.md` for scope and verification limitations. V4: directional dodge, alternating-hero Relay bonus, combo, respawn and projectile fixes. Interactive browser regression remains pending.
