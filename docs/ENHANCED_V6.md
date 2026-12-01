@@ -1,0 +1,5 @@
+# Enhanced V6 — Boss, retries and progression
+
+Cumulative from V5. Corrects the final arena floor center and initial hero/boss spawn height. Final boss now respects the existing three-life system rather than resetting to one life indefinitely. Retry starts a fresh combat attempt (score, coins, actions), retains elapsed time, damage, deaths and uniquely collected relics; already collected relic markers are disabled. Mission completion is idempotent, preventing duplicate coin/death accounting. Corrects base checkpoint/relic scene references; relics are placed on selected wide platforms. Final boss now uses the existing detailed victory screen (rank, time, rewards, replay, shop), followed by the original game-complete screen. Reduced-motion CSS applies to the latter. Boss projectile ground contacts return to the pool.
+
+Verification: 13 assertions on extracted progression functions and the actual completion method passed. Both inline scripts syntax-parse. Arena geometry checked from code; no browser playthrough. Difficulty and retry policy are initial design decisions, subject to maintainer and playtest feedback.
