@@ -19,7 +19,7 @@ const server=http.createServer((req,res)=>{
     await new Promise((resolve,reject)=>{server.once("error",reject);server.listen(0,"127.0.0.1",resolve)});
     browser=await chromium.launch({headless:true,args:["--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
     const page=await browser.newPage({viewport:{width:1280,height:720}});
-    const errors=[];page.on("pageerror",e=>errors.push(e.message));
+    const errors=[];page.on("pageerror",e=>{errors.push(e.message);console.error("PAGE ERROR",e.stack||e.message)});
     const check=(value,label)=>{assert.ok(value,label);passed++;console.log("PASS "+label)};
     const ready=async key=>page.waitForFunction(k=>{const g=window.__sfSmoke;return g?.scene?.isActive(k)&&!!g.scene.getScene(k)?.player},key,{timeout:20000});
     await page.goto("http://127.0.0.1:"+server.address().port+"/game.html");
@@ -32,10 +32,12 @@ const server=http.createServer((req,res)=>{
     await page.locator("#start-btn").waitFor({state:"visible",timeout:25000});
     check(await page.locator("#sf7-difficulty").inputValue()==="easy"&&await page.locator("#sf7-quality").inputValue()==="medium","settings survive reload");
     await page.locator("#start-btn").click();
-    await page.waitForFunction(()=>window.__sfSmoke?.scene?.isActive("CharacterSelectScene"),null,{timeout:15000});
+    await page.waitForFunction(()=>{const g=window.__sfSmoke;return g?.scene?.isActive("CharacterSelectScene")&&g.scene.getScene("CharacterSelectScene").characterSprites?.length===3},null,{timeout:15000});
     check(true,"character select");
-    await page.keyboard.press("Enter");
-    await ready("Level1Scene");
+    await page.keyboard.down("Enter");
+    await page.waitForFunction(()=>window.__sfSmoke.scene.getScene("CharacterSelectScene").isSelecting,null,{timeout:4000}).catch(async()=>{console.log("Keyboard selection state",await page.evaluate(()=>{const s=window.__sfSmoke.scene.getScene("CharacterSelectScene");return {active:s.sys.isActive(),enter:!!s.enterKey,selected:s.selectedCharacterIndex,focus:document.activeElement?.tagName}}));});
+    await page.keyboard.up("Enter");
+    try{await ready("Level1Scene")}catch(e){console.error("Scene diagnostic",await page.evaluate(()=>window.__sfSmoke.scene.getScenes(false).map(s=>({key:s.sys.settings.key,status:s.sys.settings.status,active:s.sys.settings.active,player:!!s.player,selecting:s.isSelecting,fade:s.cameras.main?.fadeEffect?.isRunning}))));throw e}
     check(await page.evaluate(()=>window.__sfSmoke.scene.getScene("Level1Scene").progression.livesLeft===3),"campaign level one");
     await page.waitForFunction(()=>{const p=window.__sfSmoke.scene.getScene("Level1Scene").player;return p.body?.onFloor()&&!p.isDead},null,{timeout:10000});
     const before=await page.evaluate(()=>window.__sfSmoke.scene.getScene("Level1Scene").player.x);
