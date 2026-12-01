@@ -35,3 +35,7 @@ Enemies: The Starless Host — Ward, Stiletto, Lancer.
 
 Round 2 re-development, Phases 1–25 verified (typecheck clean, build clean, tests 5/5).
 Phase 26 in progress at build time. All art, music, and story are original Starfall IP.
+
+## Maintenance / Enhanced branch
+
+V1: persistence, audio and camera fixes. V2: multi-source controls and standard gamepad support. V3: save validation and legacy migration. See `docs/ENHANCED_V2.md` and `docs/ENHANCED_V3.md` for scope and verification limitations. Interactive browser regression remains pending.
