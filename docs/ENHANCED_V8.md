@@ -1,0 +1,5 @@
+# Enhanced V8 — Time Trial
+
+Cumulative from V7. Time Trial is available in the title menu; each trial unlocks after its campaign mission is cleared. It uses one life, base hero stats without campaign upgrades/sidegrades, the selected difficulty, the existing level layouts and combat. Time records (with damage) are stored independently under starfall.trials.v1; no campaign coins, upgrades, relics or completion flags are changed. Targets: 180s Ruined City, 210s Starhold, 150s Hollow Moon (initial unplaytested tuning). Victory displays personal best/target, replay or trial selection; shop is disabled in trial. Game over now offers an explicit mission selection button. HUD uses the actual progression counters and mission clock.
+
+Verification: 16 assertions on extracted time-trial rules, including lock, separate difficulty records, improvement, invalid values, formatting, persistence and campaign isolation. Both scripts syntax-parse after a caught pre-commit syntax error was corrected. Browser navigation, full runs and difficulty balance still pending. No Boss Rush claim (only one original boss exists).
