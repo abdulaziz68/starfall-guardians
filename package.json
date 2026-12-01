@@ -1,0 +1,13 @@
+{
+  "name": "starfall-guardians-enhanced-checks",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Test-only harness for the original single-file Starfall Guardians release",
+  "scripts": {
+    "test": "node tests/regression.cjs",
+    "test:browser": "node tests/browser-smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

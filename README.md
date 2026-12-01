@@ -40,3 +40,7 @@ Phase 26 in progress at build time. All art, music, and story are original Starf
 ## Maintenance / Enhanced branch
 
 V1: persistence, audio and camera fixes. V2: multi-source controls and standard gamepad support. V3: save validation and legacy migration. See `docs/ENHANCED_V2.md` and `docs/ENHANCED_V3.md` for scope and verification limitations. V4: directional dodge, alternating-hero Relay bonus, combo, respawn and projectile fixes. V5: terrain-aware encounter placement, two new formations, difficulty-based attack coordination and Starhold exit route. V6: final boss arena alignment, finite retries, relic deduplication, checkpoint repair and final mission debrief. V7: accessible mission control deck, independent flash/particle settings, fixed viewport parallax and improved HUD cooldown feedback. V8: unlockable Time Trial mode, per-difficulty records, fixed base loadout, live timer and isolated progression. Interactive browser regression remains pending.
+
+## Verification
+
+Run `node tests/regression.cjs` for dependency-free rule checks. See `docs/ENHANCED_V9.md` for the Chromium smoke procedure. The `package.json` here is for tests only, not the original Vite build.
