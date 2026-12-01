@@ -39,4 +39,4 @@ Phase 26 in progress at build time. All art, music, and story are original Starf
 
 ## Maintenance / Enhanced branch
 
-V1: persistence, audio and camera fixes. V2: multi-source controls and standard gamepad support. V3: save validation and legacy migration. See `docs/ENHANCED_V2.md` and `docs/ENHANCED_V3.md` for scope and verification limitations. V4: directional dodge, alternating-hero Relay bonus, combo, respawn and projectile fixes. Interactive browser regression remains pending.
+V1: persistence, audio and camera fixes. V2: multi-source controls and standard gamepad support. V3: save validation and legacy migration. See `docs/ENHANCED_V2.md` and `docs/ENHANCED_V3.md` for scope and verification limitations. V4: directional dodge, alternating-hero Relay bonus, combo, respawn and projectile fixes. V5: terrain-aware encounter placement, two new formations, difficulty-based attack coordination and Starhold exit route. Interactive browser regression remains pending.
